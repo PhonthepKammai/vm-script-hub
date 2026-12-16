@@ -1,0 +1,40 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { --canvas: 244 246 248; --surface: 255 255 255; --line: 218 224 231; --ink: 24 34 48;
+  --muted: 93 105 122; --accent: 36 84 214; --copied: 12 128 92;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1); }
+.dark { --canvas: 17 22 30; --surface: 27 34 45; --line: 50 61 77; --ink: 232 237 244;
+  --muted: 151 163 181; --accent: 126 162 255; --copied: 74 206 160; color-scheme: dark; }
+
+body { @apply bg-canvas text-ink antialiased; font-family: system-ui, 'Noto Sans Thai', sans-serif; }
+
+@layer components {
+  /* whole-card copy trigger */
+  .card-copy { @apply cursor-pointer rounded-lg border border-line bg-surface p-3 transition-transform duration-150 ease-snap
+    hover:-translate-y-0.5 active:scale-[0.99] focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent; }
+  /* non-copy area: checklist and variable inputs */
+  .control-zone { @apply cursor-default rounded-md border border-dashed border-line bg-canvas p-2; }
+}
+
+.fade-enter-active, .fade-leave-active, .pop-enter-active, .pop-leave-active,
+.drawer-enter-active, .drawer-leave-active, .list-enter-active, .list-leave-active {
+  transition: opacity 160ms var(--ease), transform 180ms var(--ease); }
+.list-move { transition: transform 180ms var(--ease); }
+.fade-enter-from, .fade-leave-to { opacity: 0; }
+.pop-enter-from, .pop-leave-to { opacity: 0; transform: scale(0.97); }
+.drawer-enter-from, .drawer-leave-to { transform: translateX(100%); }
+.list-enter-from, .list-leave-to { opacity: 0; transform: translateY(6px); }
+.list-leave-active { position: absolute; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 1ms !important; animation-duration: 1ms !important; }
+  .card-copy:hover, .card-copy:active { transform: none; }
+}
+
+@layer components {
+  .btn { @apply inline-flex items-center gap-1 rounded-md border border-line bg-surface px-2 py-1.5 text-sm transition-transform duration-150 ease-snap active:scale-95 disabled:opacity-40; }
+  .btn-on { @apply border-accent text-accent; }
+  .field { @apply min-w-0 rounded-md border border-line bg-surface px-2 py-1.5 text-sm; }
+}
